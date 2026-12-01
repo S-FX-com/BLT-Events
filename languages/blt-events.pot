@@ -2,9 +2,9 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: BLT Events 2.4.7\n"
+"Project-Id-Version: BLT Events 2.4.12\n"
 "Report-Msgid-Bugs-To: https://github.com/S-FX-com/BLT-Events/issues\n"
-"POT-Creation-Date: 2026-10-14 18:05+0000\n"
+"POT-Creation-Date: 2026-12-01 02:24+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -39,8 +39,8 @@ msgid "Pick the event this form registers people for."
 msgstr ""
 
 #: assets/js/blocks.js:49
-#: includes/admin/class-admin-settings.php:1173
-#: includes/admin/class-admin-settings.php:1626
+#: includes/admin/class-admin-settings.php:1178
+#: includes/admin/class-admin-settings.php:1631
 msgid "Layout"
 msgstr ""
 
@@ -59,7 +59,7 @@ msgid "Grid"
 msgstr ""
 
 #: assets/js/blocks.js:56
-#: includes/admin/class-admin-settings.php:1632
+#: includes/admin/class-admin-settings.php:1637
 msgid "Month calendar"
 msgstr ""
 
@@ -81,12 +81,12 @@ msgid "Filter"
 msgstr ""
 
 #: assets/js/blocks.js:78
-#: includes/admin/class-admin-settings.php:1639
+#: includes/admin/class-admin-settings.php:1644
 msgid "Category"
 msgstr ""
 
 #: assets/js/blocks.js:80
-#: includes/admin/class-admin-settings.php:1643
+#: includes/admin/class-admin-settings.php:1648
 #: includes/frontend/class-blocks.php:122
 msgid "All categories"
 msgstr ""
@@ -96,7 +96,7 @@ msgid "Featured events only"
 msgstr ""
 
 #: assets/js/blocks.js:89
-#: includes/admin/class-admin-settings.php:1684
+#: includes/admin/class-admin-settings.php:1689
 msgid "Include past events"
 msgstr ""
 
@@ -212,7 +212,7 @@ msgstr ""
 
 #: includes/admin/class-admin-settings.php:1082
 #: includes/admin/class-admin-settings.php:1114
-#: includes/admin/class-admin-settings.php:1472
+#: includes/admin/class-admin-settings.php:1477
 #: includes/cpt/class-coupon-cpt.php:232
 #: includes/cpt/class-coupon-cpt.php:446
 msgid "Active"
@@ -220,7 +220,7 @@ msgstr ""
 
 #: includes/admin/class-admin-settings.php:1082
 #: includes/admin/class-admin-settings.php:1114
-#: includes/admin/class-admin-settings.php:1472
+#: includes/admin/class-admin-settings.php:1477
 msgid "Not Detected"
 msgstr ""
 
@@ -234,7 +234,7 @@ msgid "API"
 msgstr ""
 
 #: includes/admin/class-admin-settings.php:1083
-#: includes/admin/class-admin-settings.php:1334
+#: includes/admin/class-admin-settings.php:1339
 msgid "Connected"
 msgstr ""
 
@@ -268,371 +268,371 @@ msgstr ""
 msgid "FluentCart runs on this site, so no API keys are needed. Event ticket types are synced to FluentCart products automatically when an event is saved, and checkout uses FluentCart's instant checkout. Install FluentCart from %s if it is not detected."
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1148
+#: includes/admin/class-admin-settings.php:1153
 msgid "Sender"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1149
+#: includes/admin/class-admin-settings.php:1154
 msgid "Who the plugin's emails come from. Leave blank to use the WordPress defaults. Use an address on your own domain so mail providers accept it."
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1153
+#: includes/admin/class-admin-settings.php:1158
 msgid "From Name"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1158
+#: includes/admin/class-admin-settings.php:1163
 msgid "From Email"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1163
+#: includes/admin/class-admin-settings.php:1168
 msgid "Reply-To"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1167
+#: includes/admin/class-admin-settings.php:1172
 msgid "Where replies from attendees should land. Optional."
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1168
+#: includes/admin/class-admin-settings.php:1173
 msgid "Admin Notifications To"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1172
+#: includes/admin/class-admin-settings.php:1177
 msgid "One or more addresses, comma-separated. Defaults to the site admin email."
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1174
+#: includes/admin/class-admin-settings.php:1179
 msgid "A simple branded shell (site name header in your accent colour). Override templates/emails/wrapper.php in your theme to change it."
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1174
+#: includes/admin/class-admin-settings.php:1179
 msgid "Wrap emails in the HTML template"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1181
+#: includes/admin/class-admin-settings.php:1186
 msgid "Template variables"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1182
+#: includes/admin/class-admin-settings.php:1187
 msgid "Use these placeholders in any subject or body — they are replaced per registration when the email is sent:"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1197
+#: includes/admin/class-admin-settings.php:1202
 msgid "Off"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1197
+#: includes/admin/class-admin-settings.php:1202
 msgid "On"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1204
+#: includes/admin/class-admin-settings.php:1209
 msgid "Send"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1205
+#: includes/admin/class-admin-settings.php:1210
 msgid "Send this email"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1210
+#: includes/admin/class-admin-settings.php:1215
 msgid "Schedule"
 msgstr ""
 
 #. translators: %s: human-readable time until the next run.
-#: includes/admin/class-admin-settings.php:1216
+#: includes/admin/class-admin-settings.php:1221
 msgid "Reminders are checked every 15 minutes by WP-Cron. Next check in %s."
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1221
+#: includes/admin/class-admin-settings.php:1226
 msgid "The reminder task is not scheduled yet. It will be scheduled on the next page load."
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1226
+#: includes/admin/class-admin-settings.php:1231
 msgid "Subject"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1231
+#: includes/admin/class-admin-settings.php:1236
 msgid "Body"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1250
+#: includes/admin/class-admin-settings.php:1255
 msgid "Calendar Invite"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1251
+#: includes/admin/class-admin-settings.php:1256
 msgid "The .ics calendar invite attached to confirmation emails and offered on event pages. The description below is what appears inside the invite."
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1256
+#: includes/admin/class-admin-settings.php:1261
 msgid "Attach to Emails"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1258
+#: includes/admin/class-admin-settings.php:1263
 msgid "Attach a calendar invite (.ics) to registration confirmation emails"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1263
+#: includes/admin/class-admin-settings.php:1268
 msgid "Invite Description"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1273
+#: includes/admin/class-admin-settings.php:1278
 msgid "Plain text shown inside the calendar entry. Variables: {event_name}, {event_date}, {event_time}, {event_location}, {event_url}"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1301
+#: includes/admin/class-admin-settings.php:1306
 msgid "Online Meeting Integrations"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1302
+#: includes/admin/class-admin-settings.php:1307
 msgid "Connect the platforms you use. Once a provider is connected, online and hybrid events can auto-create a meeting room from the event editor and drop the join link in automatically."
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1334
+#: includes/admin/class-admin-settings.php:1339
 msgid "Not connected"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1343
+#: includes/admin/class-admin-settings.php:1348
 msgid "Disconnect"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1351
+#: includes/admin/class-admin-settings.php:1356
 msgid "Connect"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1377
+#: includes/admin/class-admin-settings.php:1382
 msgid "Redirect URI"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1383
+#: includes/admin/class-admin-settings.php:1388
 msgid "Register this exact URL as an allowed redirect URI in the provider's developer console."
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1388
+#: includes/admin/class-admin-settings.php:1393
 msgid "Enter and save the client credentials above to enable connecting."
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1392
+#: includes/admin/class-admin-settings.php:1397
 msgid "Save the client credentials first, then connect."
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1412
+#: includes/admin/class-admin-settings.php:1417
 #: includes/admin/class-event-metabox.php:121
 msgid "Presenters"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1413
+#: includes/admin/class-admin-settings.php:1418
 msgid "Optionally connect an existing \"presenter\" post type (e.g. an ACF-driven Speakers CPT). When connected, events pick presenters from it instead of re-entering them. Leave unset to use the built-in presenter fields on each event."
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1418
+#: includes/admin/class-admin-settings.php:1423
 msgid "Presenter Post Type"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1421
+#: includes/admin/class-admin-settings.php:1426
 msgid "— Use built-in presenter fields —"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1427
+#: includes/admin/class-admin-settings.php:1432
 msgid "Choose the post type that stores your presenters/speakers."
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1431
+#: includes/admin/class-admin-settings.php:1436
 msgid "Role / Title Field"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1437
+#: includes/admin/class-admin-settings.php:1442
 msgid "ACF/meta field key on the presenter for their role or title. Optional."
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1441
+#: includes/admin/class-admin-settings.php:1446
 msgid "Bio Field"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1447
+#: includes/admin/class-admin-settings.php:1452
 msgid "ACF/meta field key for the bio. Optional — falls back to the excerpt."
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1451
+#: includes/admin/class-admin-settings.php:1456
 msgid "Photo Field"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1457
+#: includes/admin/class-admin-settings.php:1462
 msgid "ACF image field key for the photo. Optional — falls back to the featured image."
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1470
+#: includes/admin/class-admin-settings.php:1475
 msgid "FluentCRM"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1477
+#: includes/admin/class-admin-settings.php:1482
 msgid "Install and activate FluentCRM to sync registrants to lists and tags automatically."
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1481
+#: includes/admin/class-admin-settings.php:1486
 msgid "Default List ID"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1482
+#: includes/admin/class-admin-settings.php:1487
 msgid "Registration Tag ID"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1483
+#: includes/admin/class-admin-settings.php:1488
 msgid "Confirmed Tag ID"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1484
+#: includes/admin/class-admin-settings.php:1489
 msgid "Refunded Tag ID"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1508
+#: includes/admin/class-admin-settings.php:1513
 #: includes/frontend/class-blocks.php:72
 msgid "Events Calendar"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1509
+#: includes/admin/class-admin-settings.php:1514
 msgid "Displays your published events. Three layouts are available: a list of event cards, a card grid, and a full month calendar with previous/next navigation. Also available as the \"Events Calendar\" block."
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1512
+#: includes/admin/class-admin-settings.php:1517
 msgid "Layout to render: \"list\" (event cards in a vertical list), \"grid\" (card grid), or \"calendar\" (month grid with navigation)."
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1513
+#: includes/admin/class-admin-settings.php:1518
 msgid "Limit to one or more event category slugs, comma-separated (e.g. category=\"webinars,meetups\")."
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1514
+#: includes/admin/class-admin-settings.php:1519
 msgid "Maximum number of events to show in list/grid views (1–100). The calendar view always shows the whole month."
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1515
+#: includes/admin/class-admin-settings.php:1520
 msgid "Set to \"yes\" to include past events in list/grid views."
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1516
+#: includes/admin/class-admin-settings.php:1521
 msgid "Set to \"yes\" to show a List / Grid / Month view switcher above the events, letting visitors flip between layouts."
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1517
+#: includes/admin/class-admin-settings.php:1522
 msgid "Set to \"yes\" to show only events marked \"Featured\" in the event editor."
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1522
+#: includes/admin/class-admin-settings.php:1527
 msgid "Registration Form"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1523
+#: includes/admin/class-admin-settings.php:1528
 msgid "Renders the registration form for an event, including ticket selection, attendee fields, coupons, and payment. On a single event page it picks up the event automatically. Also available as the \"Event Registration Form\" block."
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1526
+#: includes/admin/class-admin-settings.php:1531
 msgid "current event"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1526
+#: includes/admin/class-admin-settings.php:1531
 msgid "The ID of the event to register for. Optional inside a single event page."
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1539
+#: includes/admin/class-admin-settings.php:1544
 msgid "Blocks and shortcodes"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1540
+#: includes/admin/class-admin-settings.php:1545
 msgid "In the block editor, search the inserter for \"BLT Events\" to add the Events Calendar or the Event Registration Form with visual controls. Anywhere else, paste one of these shortcodes."
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1550
-#: includes/admin/class-admin-settings.php:1581
-#: includes/admin/class-admin-settings.php:1709
+#: includes/admin/class-admin-settings.php:1555
+#: includes/admin/class-admin-settings.php:1586
+#: includes/admin/class-admin-settings.php:1714
 msgid "Copied!"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1551
+#: includes/admin/class-admin-settings.php:1556
 msgid "Copy shortcode"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1562
+#: includes/admin/class-admin-settings.php:1567
 msgid "Attribute"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1563
+#: includes/admin/class-admin-settings.php:1568
 #: includes/admin/class-fieldset-builder.php:116
 #: includes/admin/class-fieldset-builder.php:128
 #: includes/admin/class-fieldset-builder.php:193
 msgid "Default"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1564
+#: includes/admin/class-admin-settings.php:1569
 #: includes/admin/class-event-metabox.php:602
 #: includes/admin/class-fieldset-builder.php:188
 #: templates/registration/form.php:109
 msgid "Description"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1579
+#: includes/admin/class-admin-settings.php:1584
 msgid "Example"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1581
-#: includes/admin/class-admin-settings.php:1710
+#: includes/admin/class-admin-settings.php:1586
+#: includes/admin/class-admin-settings.php:1715
 msgid "Copy"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1589
+#: includes/admin/class-admin-settings.php:1594
 msgid "For developers"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1592
+#: includes/admin/class-admin-settings.php:1597
 msgid "Every template can be overridden from the theme (copy templates/* to your-theme/blt-events/*), every query and email passes through a filter, and event data is available in the REST API under the blt_event field of each event. See HOOKS.md and README.md in the plugin folder for the full reference."
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1620
+#: includes/admin/class-admin-settings.php:1625
 msgid "Build a Calendar Shortcode"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1621
+#: includes/admin/class-admin-settings.php:1626
 msgid "Pick the options you want and copy the result. Anything left at its default is omitted."
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1630
+#: includes/admin/class-admin-settings.php:1635
 msgid "List of event cards"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1631
+#: includes/admin/class-admin-settings.php:1636
 msgid "Card grid"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1651
+#: includes/admin/class-admin-settings.php:1656
 msgid "No event categories exist yet."
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1658
+#: includes/admin/class-admin-settings.php:1663
 msgid "Maximum Events"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1662
+#: includes/admin/class-admin-settings.php:1667
 msgid "Ignored by the month calendar, which always shows the whole month."
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1668
+#: includes/admin/class-admin-settings.php:1673
 msgid "Options"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1676
+#: includes/admin/class-admin-settings.php:1681
 msgid "View switcher"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1677
+#: includes/admin/class-admin-settings.php:1682
 msgid "Lets visitors flip between list, grid and month themselves."
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1685
+#: includes/admin/class-admin-settings.php:1690
 msgid "Off by default, so only upcoming events show."
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1692
+#: includes/admin/class-admin-settings.php:1697
 msgid "Featured only"
 msgstr ""
 
-#: includes/admin/class-admin-settings.php:1693
+#: includes/admin/class-admin-settings.php:1698
 msgid "Only events marked \"Featured\" in the event editor."
 msgstr ""
 
@@ -982,7 +982,7 @@ msgid "Thursday 14 May · 10:00 – 11:30"
 msgstr ""
 
 #: includes/admin/class-admin-settings.php:880
-#: includes/frontend/class-single-event.php:281
+#: includes/frontend/class-single-event.php:282
 #: includes/shortcodes/class-calendar-shortcode.php:696
 #: templates/single/registration.php:21
 msgid "Register"
@@ -2392,6 +2392,7 @@ msgid "Finish setting up"
 msgstr ""
 
 #: includes/admin/class-setup.php:317
+#: includes/payment/class-stripe-handler.php:350
 msgid "You do not have permission to do that."
 msgstr ""
 
@@ -2483,7 +2484,7 @@ msgstr ""
 
 #: includes/api/class-rest-fieldsets.php:194
 #: includes/api/class-rest-registrations.php:167
-#: includes/frontend/class-single-event.php:107
+#: includes/frontend/class-single-event.php:108
 #: includes/shortcodes/class-registration-shortcode.php:46
 msgid "Event not found."
 msgstr ""
@@ -3010,7 +3011,7 @@ msgid "The order carried no ticket the plugin recognises; one seat was recorded.
 msgstr ""
 
 #: includes/class-registrations.php:313
-#: includes/payment/class-stripe-handler.php:189
+#: includes/payment/class-stripe-handler.php:207
 msgid "Sorry, there are not enough spots available."
 msgstr ""
 
@@ -3019,7 +3020,7 @@ msgid "The event was already at capacity when this payment completed; it may nee
 msgstr ""
 
 #: includes/class-registrations.php:324
-#: includes/payment/class-stripe-handler.php:166
+#: includes/payment/class-stripe-handler.php:183
 msgid "This email is already registered for this event."
 msgstr ""
 
@@ -3040,7 +3041,7 @@ msgid "Invalid event."
 msgstr ""
 
 #: includes/class-registrations.php:60
-#: includes/payment/class-stripe-handler.php:149
+#: includes/payment/class-stripe-handler.php:166
 msgid "Registration is closed for this event."
 msgstr ""
 
@@ -3445,28 +3446,29 @@ msgstr ""
 msgid "No presenter post type connected."
 msgstr ""
 
-#: includes/frontend/class-presenters.php:251
+#: includes/frontend/class-presenters.php:259
 msgid "Speakers"
 msgstr ""
 
-#: includes/frontend/class-presenters.php:252
+#: includes/frontend/class-presenters.php:260
 msgid "Speaker"
 msgstr ""
 
-#: includes/frontend/class-single-event.php:281
+#: includes/frontend/class-single-event.php:282
 #: includes/shortcodes/class-calendar-shortcode.php:696
 msgid "Buy tickets"
 msgstr ""
 
-#: includes/frontend/class-single-event.php:70
+#: includes/frontend/class-single-event.php:71
+#: templates/single/presenters.php:90
 msgid "Close"
 msgstr ""
 
-#: includes/frontend/class-single-event.php:71
+#: includes/frontend/class-single-event.php:72
 msgid "Previous image"
 msgstr ""
 
-#: includes/frontend/class-single-event.php:72
+#: includes/frontend/class-single-event.php:73
 msgid "Next image"
 msgstr ""
 
@@ -3647,77 +3649,136 @@ msgstr ""
 msgid "On-site checkout with FluentCart."
 msgstr ""
 
-#: includes/payment/class-stripe-handler.php:125
+#: includes/payment/class-stripe-handler.php:142
 msgid "Processing payment…"
 msgstr ""
 
-#: includes/payment/class-stripe-handler.php:126
+#: includes/payment/class-stripe-handler.php:143
 #: includes/shortcodes/class-registration-shortcode.php:185
 msgid "Register & Pay"
 msgstr ""
 
-#: includes/payment/class-stripe-handler.php:127
+#: includes/payment/class-stripe-handler.php:144
 #: includes/shortcodes/class-registration-shortcode.php:192
 msgid "Registration Complete"
 msgstr ""
 
-#: includes/payment/class-stripe-handler.php:128
+#: includes/payment/class-stripe-handler.php:145
 msgid "Could not create payment. Please try again."
 msgstr ""
 
-#: includes/payment/class-stripe-handler.php:129
+#: includes/payment/class-stripe-handler.php:146
 msgid "Payment succeeded but registration failed. Please contact support and quote your payment reference."
 msgstr ""
 
-#: includes/payment/class-stripe-handler.php:130
+#: includes/payment/class-stripe-handler.php:147
 msgid "Please enter your card details."
 msgstr ""
 
-#: includes/payment/class-stripe-handler.php:145
+#: includes/payment/class-stripe-handler.php:162
 msgid "Invalid payment parameters."
 msgstr ""
 
-#: includes/payment/class-stripe-handler.php:176
+#: includes/payment/class-stripe-handler.php:193
 msgid "There is nothing to pay for this selection."
 msgstr ""
 
-#: includes/payment/class-stripe-handler.php:228
+#: includes/payment/class-stripe-handler.php:288
+msgid "Event #%d"
+msgstr ""
+
+#: includes/payment/class-stripe-handler.php:354
+msgid "Add your Stripe API keys first."
+msgstr ""
+
+#: includes/payment/class-stripe-handler.php:488
+msgid "Updating Stripe payments…"
+msgstr ""
+
+#: includes/payment/class-stripe-handler.php:490
+msgid "%1$s of %2$s payments checked…"
+msgstr ""
+
+#: includes/payment/class-stripe-handler.php:492
+msgid "Done. %1$s updated, %2$s already had a description, %3$s failed."
+msgstr ""
+
+#: includes/payment/class-stripe-handler.php:493
+msgid "The request failed. Reload the page and try again — payments already updated are skipped on a re-run."
+msgstr ""
+
+#: includes/payment/class-stripe-handler.php:494
+#: includes/payment/class-stripe-handler.php:526
+msgid "Update Stripe payments"
+msgstr ""
+
+#: includes/payment/class-stripe-handler.php:500
+msgid "Label Past Stripe Payments"
+msgstr ""
+
+#: includes/payment/class-stripe-handler.php:501
+msgid "New payments are sent to Stripe as \"Event name — 2 × Adult, 1 × Child\". This adds the same description to payments that were already sent without one, so they can be matched to events in the Stripe dashboard."
+msgstr ""
+
+#: includes/payment/class-stripe-handler.php:509
+msgid "%s Stripe payment is on record."
+msgid_plural "%s Stripe payments are on record."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/payment/class-stripe-handler.php:513
+msgid "Payments made in a different Stripe mode than the saved keys (test vs live) cannot be reached and will be listed as failed. Re-running is safe."
+msgstr ""
+
+#: includes/payment/class-stripe-handler.php:520
+msgid "Replace existing descriptions"
+msgstr ""
+
+#: includes/payment/class-stripe-handler.php:521
+msgid "Off by default, so a description someone added by hand in Stripe is never overwritten."
+msgstr ""
+
+#: includes/payment/class-stripe-handler.php:535
+msgid "No Stripe payments are on record yet."
+msgstr ""
+
+#: includes/payment/class-stripe-handler.php:552
 msgid "Missing payment data."
 msgstr ""
 
-#: includes/payment/class-stripe-handler.php:247
+#: includes/payment/class-stripe-handler.php:571
 msgid "Could not verify payment."
 msgstr ""
 
-#: includes/payment/class-stripe-handler.php:251
+#: includes/payment/class-stripe-handler.php:575
 msgid "Payment has not been completed."
 msgstr ""
 
-#: includes/payment/class-stripe-handler.php:256
+#: includes/payment/class-stripe-handler.php:580
 msgid "Payment does not match this event."
 msgstr ""
 
-#: includes/payment/class-stripe-handler.php:266
+#: includes/payment/class-stripe-handler.php:590
 msgid "Payment amount does not match the order total. Please contact support."
 msgstr ""
 
-#: includes/payment/class-stripe-handler.php:381
+#: includes/payment/class-stripe-handler.php:705
 msgid "Webhook secret not configured."
 msgstr ""
 
-#: includes/payment/class-stripe-handler.php:386
+#: includes/payment/class-stripe-handler.php:710
 msgid "Invalid signature."
 msgstr ""
 
-#: includes/payment/class-stripe-handler.php:392
+#: includes/payment/class-stripe-handler.php:716
 msgid "Invalid payload."
 msgstr ""
 
-#: includes/payment/class-stripe-handler.php:445
+#: includes/payment/class-stripe-handler.php:769
 msgid "No stashed form data for this payment."
 msgstr ""
 
-#: includes/payment/class-stripe-handler.php:506
+#: includes/payment/class-stripe-handler.php:832
 msgid "Stripe API error."
 msgstr ""
 
@@ -4191,6 +4252,10 @@ msgstr ""
 
 #: templates/single/info.php:75
 msgid "Google Calendar"
+msgstr ""
+
+#: templates/single/presenters.php:48
+msgid "Read full bio"
 msgstr ""
 
 #: templates/single/sponsors.php:46
