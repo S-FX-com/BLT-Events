@@ -2,7 +2,7 @@
 
 All notable changes to BLT Events. Versions follow [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 2.5.0
 
 ### Added
 
