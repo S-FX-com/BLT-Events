@@ -130,6 +130,7 @@ Every action and filter the plugin exposes, grouped by area. Parameters are list
 | `blt_events_payment_providers` | filter | `$providers` | Provider registry |
 | `blt_events_event_payment_provider` | filter | `$slug, $event_id` | Provider an event checks out through |
 | `blt_events_stripe_webhook` | action | `$event` | Every verified Stripe webhook |
+| `blt_events_stripe_description` | filter | `$description`, `$event_id`, `$tickets` | The description sent to Stripe for an event payment (default `Event — 2 × Adult, 1 × Child`) |
 | `blt_events_fluentcrm_contact_status` | filter | `'pending', $reg` | FluentCRM subscription status |
 | `blt_events_fluentcrm_should_sync` | filter | `true, $reg` | Whether to sync a registration to FluentCRM |
 

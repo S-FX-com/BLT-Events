@@ -100,6 +100,82 @@
 			syncProviderPanels();
 		}
 
+		// --- Payments: label past Stripe payments with their event and tickets ---
+		// Works through the payments a batch at a time (resuming from the last
+		// registration ID the server reports) so no single request can time out.
+		var $backfill = $('[data-blt-stripe-backfill]');
+
+		if ($backfill.length) {
+			var backfillCfg = $backfill.data('config') || {};
+			var $start = $backfill.find('[data-blt-backfill-start]');
+			var $overwrite = $backfill.find('[data-blt-backfill-overwrite]');
+			var $progress = $backfill.find('[data-blt-backfill-progress]');
+			var $fill = $backfill.find('[data-blt-backfill-fill]');
+			var $status = $backfill.find('[data-blt-backfill-status]');
+			var $errors = $backfill.find('[data-blt-backfill-errors]');
+
+			var fmt = function (template, values) {
+				return String(template).replace(/%(\d)\$s/g, function (match, n) {
+					return values[n - 1];
+				});
+			};
+
+			var finishBackfill = function (message) {
+				$status.text(message);
+				$start.prop('disabled', false);
+			};
+
+			var runBackfill = function (afterId, totals, overwrite) {
+				$.post(backfillCfg.ajaxUrl, {
+					action: backfillCfg.action,
+					nonce: backfillCfg.nonce,
+					after_id: afterId,
+					overwrite: overwrite ? 1 : 0
+				}).done(function (res) {
+					if (!res || !res.success) {
+						finishBackfill(res && res.data && res.data.message ? res.data.message : backfillCfg.i18n.requestFailed);
+						return;
+					}
+
+					var d = res.data;
+					totals.processed += d.processed;
+					totals.updated += d.updated;
+					totals.skipped += d.skipped;
+					totals.failed += d.failed;
+
+					$.each(d.errors || [], function (i, message) {
+						if ($errors.children().length < 20) {
+							$('<li>').text(message).appendTo($errors);
+						}
+					});
+
+					var total = Math.max(backfillCfg.total || 0, totals.processed);
+					$fill.css('width', (total ? Math.min(100, (totals.processed / total) * 100) : 100) + '%');
+
+					if (d.done) {
+						$fill.css('width', '100%');
+						finishBackfill(fmt(backfillCfg.i18n.summary, [totals.updated, totals.skipped, totals.failed]));
+						return;
+					}
+
+					$status.text(fmt(backfillCfg.i18n.progress, [totals.processed, total]));
+					runBackfill(d.last_id, totals, overwrite);
+				}).fail(function () {
+					finishBackfill(backfillCfg.i18n.requestFailed);
+				});
+			};
+
+			$start.on('click', function () {
+				$start.prop('disabled', true);
+				$errors.empty();
+				$fill.css('width', '0');
+				$progress.prop('hidden', false);
+				$status.text(backfillCfg.i18n.running);
+
+				runBackfill(0, { processed: 0, updated: 0, skipped: 0, failed: 0 }, $overwrite.is(':checked'));
+			});
+		}
+
 		// --- Currency display: exactly one of symbol / code, never both or neither ---
 		var $currencySymbol = $('input[name="blt_events_display_currency_sign"]');
 		var $currencyCode = $('input[name="blt_events_display_currency"]');

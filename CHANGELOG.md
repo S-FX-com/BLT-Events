@@ -2,6 +2,13 @@
 
 All notable changes to BLT Events. Versions follow [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Added
+
+- **Stripe transactions now carry the event and tickets.** Each payment is sent to Stripe with a description like `Annual Conference — 2 × Member, 1 × Guest`, plus `event_name` and `tickets` metadata, so a payment can be matched to its event straight from the Stripe dashboard. Filter the text with `blt_events_stripe_description`.
+- **Label Past Stripe Payments** (Settings > Payments): adds the same description and metadata (including the registration ID) to payments that were already sent to Stripe without one. It works through them in small batches with a progress bar, skips payments that already have a description unless "Replace existing descriptions" is on, and is safe to re-run.
+
 ## 2.4.12
 
 ### Changed

@@ -203,6 +203,52 @@ class BLT_Events_Registrations_DB extends BLT_Events_DB {
 	}
 
 	/**
+	 * How many distinct processor payments are on record for a provider.
+	 * Used to size the Stripe description backfill.
+	 *
+	 * @param string $provider Payment provider slug.
+	 * @return int
+	 */
+	public function count_payments( $provider ) {
+		global $wpdb;
+
+		return (int) $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT COUNT(DISTINCT payment_id) FROM {$this->table_name}
+				 WHERE payment_provider = %s AND payment_id IS NOT NULL AND payment_id <> ''",
+				sanitize_text_field( $provider )
+			)
+		);
+	}
+
+	/**
+	 * A page of registrations that carry a processor payment, oldest first,
+	 * resumable by registration ID.
+	 *
+	 * @param string $provider Payment provider slug.
+	 * @param int    $after_id Only rows with an ID above this (0 for the start).
+	 * @param int    $limit    Rows to return.
+	 * @return array Registration rows (empty when the end has been reached).
+	 */
+	public function get_payment_page( $provider, $after_id, $limit ) {
+		global $wpdb;
+
+		$rows = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT * FROM {$this->table_name}
+				 WHERE payment_provider = %s AND payment_id IS NOT NULL AND payment_id <> '' AND id > %d
+				 ORDER BY id ASC
+				 LIMIT %d",
+				sanitize_text_field( $provider ),
+				absint( $after_id ),
+				max( 1, absint( $limit ) )
+			)
+		);
+
+		return is_array( $rows ) ? $rows : array();
+	}
+
+	/**
 	 * Registration counts per status. With an event ID, scoped to that
 	 * event; with none (the "all events" list table views), counts across
 	 * every registration.
