@@ -304,3 +304,25 @@
 .blt-sc-result .button {
 	flex: 0 0 auto;
 }
+
+/* --- Stripe backfill --- */
+.blt-backfill-overwrite {
+	margin-bottom: 12px;
+}
+
+.blt-backfill-progress {
+	margin: 12px 0 8px;
+}
+
+.blt-backfill-errors {
+	margin: 8px 0 0;
+	padding-left: 18px;
+	list-style: disc;
+	color: var(--blt-danger-fg, #b32d2e);
+	font-size: 12px;
+	word-break: break-word;
+}
+
+.blt-backfill-errors:empty {
+	display: none;
+}

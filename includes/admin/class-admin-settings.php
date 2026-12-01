@@ -1129,6 +1129,11 @@ class BLT_Events_Admin_Settings {
 			<?php self::render_save_button(); ?>
 		</form>
 		<?php
+		// Outside the settings form: it runs on its own, over AJAX, and has
+		// nothing to save.
+		if ( class_exists( 'BLT_Events_Stripe_Handler' ) ) {
+			BLT_Events_Stripe_Handler::render_backfill_card();
+		}
 	}
 
 	/* --------------------------------------------------------------------

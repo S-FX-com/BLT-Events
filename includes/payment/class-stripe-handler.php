@@ -32,7 +32,24 @@ class BLT_Events_Stripe_Handler extends BLT_Events_Payment_Provider {
 	 */
 	const STASH_TTL = DAY_IN_SECONDS;
 
+	/**
+	 * The admin AJAX action (and nonce name) for the description backfill.
+	 */
+	const BACKFILL_ACTION = 'blt_events_stripe_backfill';
+
+	/**
+	 * Payments labelled per backfill request. Each one costs two or three
+	 * Stripe API calls, so this keeps a request well inside PHP's time limit.
+	 */
+	const BACKFILL_BATCH = 10;
+
 	public static function init() {
+		// Registered ahead of the enabled check: payments already sent to Stripe
+		// stay worth labelling after the processor is switched off.
+		if ( is_admin() ) {
+			add_action( 'wp_ajax_' . self::BACKFILL_ACTION, array( __CLASS__, 'ajax_backfill' ) );
+		}
+
 		// Enabled, not "selected": the AJAX and webhook endpoints below have to
 		// keep answering for events that still check out through Stripe even
 		// after the site default has moved to another provider.
@@ -176,11 +193,12 @@ class BLT_Events_Stripe_Handler extends BLT_Events_Payment_Provider {
 			wp_send_json_error( array( 'message' => __( 'There is nothing to pay for this selection.', 'blt-events' ) ) );
 		}
 
+		$line_items = BLT_Events_Registrations::line_items_from_form( $event_id, $form_data );
+
 		// Capacity check before charging: better to refuse now than refund later.
 		$capacity = (int) get_post_meta( $event_id, '_blt_capacity', true );
 		if ( $capacity > 0 ) {
-			$line_items = BLT_Events_Registrations::line_items_from_form( $event_id, $form_data );
-			$requested  = 0;
+			$requested = 0;
 			foreach ( $line_items as $item ) {
 				$requested += (int) $item['quantity'];
 			}
@@ -190,13 +208,21 @@ class BLT_Events_Stripe_Handler extends BLT_Events_Payment_Provider {
 			}
 		}
 
+		// Label the payment so it can be matched to an event from the Stripe
+		// dashboard: "Event name — 2 × Adult, 1 × Child".
+		$details = self::describe_order( $event_id, self::tickets_from_line_items( $event_id, $line_items ) );
+
 		$response = self::api_request( 'payment_intents', array(
-			'amount'   => $amount_cents,
-			'currency' => $currency,
-			'metadata' => array(
-				'event_id' => $event_id,
-				'source'   => 'blt_events',
-				'site'     => home_url(),
+			'amount'      => $amount_cents,
+			'currency'    => $currency,
+			'description' => $details['description'],
+			'metadata'    => array_merge(
+				array(
+					'event_id' => $event_id,
+					'source'   => 'blt_events',
+					'site'     => home_url(),
+				),
+				$details['metadata']
 			),
 		) );
 
@@ -213,6 +239,304 @@ class BLT_Events_Stripe_Handler extends BLT_Events_Payment_Provider {
 			'intentId'     => $response['id'],
 			'amount'       => $amount_cents / 100,
 		) );
+	}
+
+	/* ------------------------------------------------------------------
+	 * Transaction labelling
+	 * ---------------------------------------------------------------- */
+
+	/**
+	 * Resolve index/quantity line items to ticket names.
+	 *
+	 * @param int   $event_id   The event post ID.
+	 * @param array $line_items Array of arrays with `index` and `quantity`.
+	 * @return array List of array( 'name' => string, 'quantity' => int ).
+	 */
+	private static function tickets_from_line_items( $event_id, array $line_items ) {
+		$ticket_types = BLT_Events_Helpers::get_ticket_types( $event_id );
+		$tickets      = array();
+
+		foreach ( $line_items as $item ) {
+			$index = isset( $item['index'] ) ? (int) $item['index'] : -1;
+			if ( ! isset( $ticket_types[ $index ] ) ) {
+				continue;
+			}
+
+			$tickets[] = array(
+				'name'     => (string) ( $ticket_types[ $index ]['name'] ?? '' ),
+				'quantity' => isset( $item['quantity'] ) ? (int) $item['quantity'] : 1,
+			);
+		}
+
+		return $tickets;
+	}
+
+	/**
+	 * What to tell Stripe about a payment: a description that reads
+	 * "Event name — 2 × Adult, 1 × Child", plus metadata carrying the same
+	 * facts in separate fields so they can be filtered or exported.
+	 *
+	 * @param int   $event_id        The event post ID.
+	 * @param array $tickets         List of array( 'name' => string, 'quantity' => int ).
+	 * @param array $registration_ids Optional registration IDs the payment paid for.
+	 * @return array{description:string,metadata:array<string,string>}
+	 */
+	public static function describe_order( $event_id, array $tickets, array $registration_ids = array() ) {
+		$title = trim( wp_strip_all_tags( (string) get_post_field( 'post_title', $event_id ) ) );
+		if ( '' === $title ) {
+			/* translators: %d: event post ID. */
+			$title = sprintf( __( 'Event #%d', 'blt-events' ), (int) $event_id );
+		}
+
+		$parts = array();
+		foreach ( $tickets as $ticket ) {
+			$name = trim( wp_strip_all_tags( (string) ( $ticket['name'] ?? '' ) ) );
+			if ( '' === $name ) {
+				continue;
+			}
+
+			$parts[] = sprintf( '%d × %s', max( 1, (int) ( $ticket['quantity'] ?? 1 ) ), $name );
+		}
+
+		$summary     = implode( ', ', $parts );
+		$description = '' === $summary ? $title : $title . ' — ' . $summary;
+
+		/**
+		 * Filter the description sent to Stripe for an event payment.
+		 *
+		 * @param string $description Default "Event name — 2 × Adult, 1 × Child".
+		 * @param int    $event_id    The event post ID.
+		 * @param array  $tickets     List of array( 'name' => string, 'quantity' => int ).
+		 */
+		$description = (string) apply_filters( 'blt_events_stripe_description', $description, $event_id, $tickets );
+
+		// Stripe caps descriptions at 1000 characters and metadata values at 500.
+		$metadata = array( 'event_name' => mb_substr( $title, 0, 500 ) );
+
+		if ( '' !== $summary ) {
+			$metadata['tickets'] = mb_substr( $summary, 0, 500 );
+		}
+
+		if ( ! empty( $registration_ids ) ) {
+			$metadata['registration_id'] = mb_substr( implode( ',', array_map( 'absint', $registration_ids ) ), 0, 500 );
+		}
+
+		return array(
+			'description' => mb_substr( $description, 0, 1000 ),
+			'metadata'    => $metadata,
+		);
+	}
+
+	/* ------------------------------------------------------------------
+	 * Backfill: label payments that were sent to Stripe without a description
+	 * ---------------------------------------------------------------- */
+
+	/**
+	 * How many Stripe payments the registrations table knows about.
+	 *
+	 * @return int
+	 */
+	public static function backfill_total() {
+		return ( new BLT_Events_Registrations_DB() )->count_payments( 'stripe' );
+	}
+
+	/**
+	 * AJAX: label the next batch of past Stripe payments.
+	 */
+	public static function ajax_backfill() {
+		check_ajax_referer( self::BACKFILL_ACTION, 'nonce' );
+
+		if ( ! BLT_Events_Helpers::user_can_manage() ) {
+			wp_send_json_error( array( 'message' => __( 'You do not have permission to do that.', 'blt-events' ) ), 403 );
+		}
+
+		if ( ! self::is_configured() ) {
+			wp_send_json_error( array( 'message' => __( 'Add your Stripe API keys first.', 'blt-events' ) ) );
+		}
+
+		$after_id  = absint( $_POST['after_id'] ?? 0 );
+		$overwrite = ! empty( $_POST['overwrite'] );
+
+		wp_send_json_success( self::backfill_batch( $after_id, $overwrite ) );
+	}
+
+	/**
+	 * Label one batch of past Stripe payments with their event and tickets.
+	 *
+	 * Resumable: the caller passes back `last_id` until `done` is true. Safe to
+	 * re-run — payments that already carry a description are left alone unless
+	 * $overwrite is set.
+	 *
+	 * @param int  $after_id  Continue after this registration ID (0 to start).
+	 * @param bool $overwrite Replace descriptions Stripe already has.
+	 * @return array Counts (processed, updated, skipped, failed), `errors`,
+	 *               `last_id` and `done`.
+	 */
+	public static function backfill_batch( $after_id, $overwrite = false ) {
+		$reg_db = new BLT_Events_Registrations_DB();
+		$att_db = new BLT_Events_Attendees_DB();
+		$rows   = $reg_db->get_payment_page( 'stripe', $after_id, self::BACKFILL_BATCH );
+
+		$out = array(
+			'processed' => 0,
+			'updated'   => 0,
+			'skipped'   => 0,
+			'failed'    => 0,
+			'errors'    => array(),
+			'last_id'   => (int) $after_id,
+			'done'      => count( $rows ) < self::BACKFILL_BATCH,
+		);
+
+		foreach ( $rows as $row ) {
+			$out['last_id'] = (int) $row->id;
+
+			// One payment can sit under several registrations. Handle it once,
+			// from its first row, so a payment split across two batches is not
+			// counted (or called on Stripe) twice.
+			$registrations = $reg_db->get_by_payment( 'stripe', $row->payment_id );
+			if ( empty( $registrations ) || (int) $registrations[0]->id !== (int) $row->id ) {
+				continue;
+			}
+
+			$out['processed']++;
+
+			$intent_id = (string) $row->payment_id;
+			$intent    = self::api_request( 'payment_intents/' . rawurlencode( $intent_id ), array(), 'GET' );
+
+			if ( is_wp_error( $intent ) ) {
+				self::backfill_fail( $out, $intent_id, $intent->get_error_message() );
+				continue;
+			}
+
+			if ( ! $overwrite && '' !== trim( (string) ( $intent['description'] ?? '' ) ) ) {
+				$out['skipped']++;
+				continue;
+			}
+
+			// Ticket types come from the attendee rows, which store the name the
+			// seat was actually sold under.
+			$counts = array();
+			$ids    = array();
+			foreach ( $registrations as $registration ) {
+				$ids[] = (int) $registration->id;
+				foreach ( $att_db->get_by_registration( $registration->id ) as $attendee ) {
+					$name = trim( (string) $attendee->ticket_type );
+					if ( '' !== $name ) {
+						$counts[ $name ] = ( $counts[ $name ] ?? 0 ) + 1;
+					}
+				}
+			}
+
+			$tickets = array();
+			foreach ( $counts as $name => $quantity ) {
+				$tickets[] = array( 'name' => (string) $name, 'quantity' => $quantity );
+			}
+
+			$details = self::describe_order( (int) $row->event_id, $tickets, $ids );
+			$payload = array(
+				'description' => $details['description'],
+				'metadata'    => $details['metadata'],
+			);
+
+			$updated = self::api_request( 'payment_intents/' . rawurlencode( $intent_id ), $payload );
+
+			if ( is_wp_error( $updated ) ) {
+				self::backfill_fail( $out, $intent_id, $updated->get_error_message() );
+				continue;
+			}
+
+			// The charge keeps its own copy of the description, taken when it was
+			// created, and the dashboard's payment list and exports read it. Best
+			// effort: the intent is already labelled, so a failure here is not
+			// worth failing the payment over.
+			$charge_id = isset( $intent['latest_charge'] ) && is_string( $intent['latest_charge'] ) ? $intent['latest_charge'] : '';
+			if ( '' !== $charge_id ) {
+				self::api_request( 'charges/' . rawurlencode( $charge_id ), $payload );
+			}
+
+			$out['updated']++;
+		}
+
+		return $out;
+	}
+
+	private static function backfill_fail( array &$out, $intent_id, $message ) {
+		$out['failed']++;
+
+		// A short list is enough to diagnose a pattern (wrong mode, restricted
+		// key); the full run can be repeated once that is fixed.
+		if ( count( $out['errors'] ) < 5 ) {
+			$out['errors'][] = $intent_id . ': ' . $message;
+		}
+	}
+
+	/**
+	 * The backfill card for Settings > Payments.
+	 */
+	public static function render_backfill_card() {
+		if ( ! self::is_configured() ) {
+			return;
+		}
+
+		$total  = self::backfill_total();
+		$config = array(
+			'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+			'action'  => self::BACKFILL_ACTION,
+			'nonce'   => wp_create_nonce( self::BACKFILL_ACTION ),
+			'total'   => $total,
+			'i18n'    => array(
+				'running'       => __( 'Updating Stripe payments…', 'blt-events' ),
+				/* translators: 1: payments handled so far, 2: total payments. */
+				'progress'      => __( '%1$s of %2$s payments checked…', 'blt-events' ),
+				/* translators: 1: payments labelled, 2: payments already labelled and left alone, 3: payments that failed. */
+				'summary'       => __( 'Done. %1$s updated, %2$s already had a description, %3$s failed.', 'blt-events' ),
+				'requestFailed' => __( 'The request failed. Reload the page and try again — payments already updated are skipped on a re-run.', 'blt-events' ),
+				'start'         => __( 'Update Stripe payments', 'blt-events' ),
+			),
+		);
+		?>
+		<div class="blt-card" data-blt-stripe-backfill data-config="<?php echo esc_attr( wp_json_encode( $config ) ); ?>">
+			<div class="blt-card-header">
+				<h2><?php esc_html_e( 'Label Past Stripe Payments', 'blt-events' ); ?></h2>
+				<p><?php esc_html_e( 'New payments are sent to Stripe as "Event name — 2 × Adult, 1 × Child". This adds the same description to payments that were already sent without one, so they can be matched to events in the Stripe dashboard.', 'blt-events' ); ?></p>
+			</div>
+			<div class="blt-card-body">
+				<?php if ( $total > 0 ) : ?>
+					<p class="blt-field-desc">
+						<?php
+						printf(
+							/* translators: %s: number of Stripe payments. */
+							esc_html( _n( '%s Stripe payment is on record.', '%s Stripe payments are on record.', $total, 'blt-events' ) ),
+							esc_html( number_format_i18n( $total ) )
+						);
+						?>
+						<?php esc_html_e( 'Payments made in a different Stripe mode than the saved keys (test vs live) cannot be reached and will be listed as failed. Re-running is safe.', 'blt-events' ); ?>
+					</p>
+
+					<label class="blt-toggle blt-backfill-overwrite">
+						<input type="checkbox" data-blt-backfill-overwrite />
+						<span class="blt-toggle-track" aria-hidden="true"><span class="blt-toggle-thumb"></span></span>
+						<span class="blt-toggle-text">
+							<span class="blt-toggle-label"><?php esc_html_e( 'Replace existing descriptions', 'blt-events' ); ?></span>
+							<span class="blt-toggle-desc"><?php esc_html_e( 'Off by default, so a description someone added by hand in Stripe is never overwritten.', 'blt-events' ); ?></span>
+						</span>
+					</label>
+
+					<p>
+						<button type="button" class="button button-primary" data-blt-backfill-start><?php esc_html_e( 'Update Stripe payments', 'blt-events' ); ?></button>
+					</p>
+
+					<div class="blt-progress blt-backfill-progress" data-blt-backfill-progress hidden>
+						<div class="blt-progress-fill" data-blt-backfill-fill style="width:0"></div>
+					</div>
+					<p class="blt-field-desc" data-blt-backfill-status role="status" aria-live="polite"></p>
+					<ul class="blt-backfill-errors" data-blt-backfill-errors></ul>
+				<?php else : ?>
+					<p class="blt-field-desc"><?php esc_html_e( 'No Stripe payments are on record yet.', 'blt-events' ); ?></p>
+				<?php endif; ?>
+			</div>
+		</div>
+		<?php
 	}
 
 	/**
@@ -483,7 +807,9 @@ class BLT_Events_Stripe_Handler extends BLT_Events_Payment_Provider {
 		$args = array(
 			'method'  => $method,
 			'headers' => array(
-				'Authorization' => 'Bearer ' . self::$secret_key,
+				// init() only caches the key while Stripe is switched on; the
+				// backfill still has to work after it is switched off.
+				'Authorization' => 'Bearer ' . ( self::$secret_key ?: self::secret_key() ),
 				'Content-Type'  => 'application/x-www-form-urlencoded',
 			),
 			'timeout' => 30,
