@@ -358,6 +358,9 @@ function blt_events_enqueue_admin_assets( $hook ) {
 
 	// The Settings screen gets its own tabbed, card-based UI.
 	if ( 'event_page_blt-events-settings' === $hook ) {
+		// The fallback image picker uses the WordPress media library.
+		wp_enqueue_media();
+
 		wp_enqueue_style(
 			'blt-events-settings',
 			BLT_EVENTS_PLUGIN_URL . 'assets/css/settings.css',

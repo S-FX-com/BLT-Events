@@ -326,3 +326,45 @@
 .blt-backfill-errors:empty {
 	display: none;
 }
+
+/* Media-library image picker (Settings > General > Fallback Image). */
+.blt-image-picker {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	flex-wrap: wrap;
+}
+
+.blt-image-picker__preview {
+	width: 160px;
+	aspect-ratio: 16 / 9;
+	border: 1px dashed var(--blt-border, #c3c4c7);
+	border-radius: 6px;
+	background: var(--blt-input-bg, #f6f7f7);
+	overflow: hidden;
+}
+
+.blt-image-picker__preview.has-image {
+	border-style: solid;
+}
+
+.blt-image-picker__preview img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.blt-image-picker__actions {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.blt-image-picker__remove {
+	color: #b32d2e;
+}
+
+.blt-image-picker__remove[hidden] {
+	display: none;
+}

@@ -80,6 +80,10 @@ class BLT_Events_Admin_Settings {
 			'sanitize_callback' => array( 'BLT_Events_Archive', 'sanitize_mode' ),
 			'default'           => 'plugin',
 		) );
+		register_setting( 'blt_events_settings_general', BLT_Events_Helpers::OPTION_FALLBACK_IMAGE, array(
+			'sanitize_callback' => array( __CLASS__, 'sanitize_image_id' ),
+			'default'           => 0,
+		) );
 		register_setting( 'blt_events_settings_general', 'blt_events_map_provider', array(
 			'sanitize_callback' => array( __CLASS__, 'sanitize_map_provider' ),
 		) );
@@ -282,6 +286,14 @@ class BLT_Events_Admin_Settings {
 		return $value === '1' ? '1' : '0';
 	}
 
+	/**
+	 * An attachment ID that points at an image, else 0 (which clears it).
+	 */
+	public static function sanitize_image_id( $value ) {
+		$id = absint( $value );
+		return ( $id && wp_attachment_is_image( $id ) ) ? $id : 0;
+	}
+
 	public static function sanitize_map_provider( $value ) {
 		$allowed = array( 'none', 'osm', 'google' );
 		return in_array( $value, $allowed, true ) ? $value : 'osm';
@@ -407,6 +419,33 @@ class BLT_Events_Admin_Settings {
 				<?php if ( $description ) : ?>
 					<p class="blt-field-desc"><?php echo esc_html( $description ); ?></p>
 				<?php endif; ?>
+			</div>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Media-library image picker bound to an option holding an attachment ID.
+	 * Behaviour lives in settings.js ([data-blt-image-picker]).
+	 */
+	private static function render_image_picker( $option_name, $image_id ) {
+		$image_id  = absint( $image_id );
+		$image_url = $image_id ? wp_get_attachment_image_url( $image_id, 'medium' ) : '';
+		?>
+		<div class="blt-image-picker" data-blt-image-picker>
+			<div class="blt-image-picker__preview <?php echo $image_url ? 'has-image' : ''; ?>" data-blt-image-preview>
+				<?php if ( $image_url ) : ?>
+					<img src="<?php echo esc_url( $image_url ); ?>" alt="" />
+				<?php endif; ?>
+			</div>
+			<input type="hidden" name="<?php echo esc_attr( $option_name ); ?>" value="<?php echo esc_attr( $image_id ?: '' ); ?>" data-blt-image-id />
+			<div class="blt-image-picker__actions">
+				<button type="button" class="button" data-blt-image-select
+					data-title="<?php esc_attr_e( 'Choose fallback image', 'blt-events' ); ?>"
+					data-button="<?php esc_attr_e( 'Use this image', 'blt-events' ); ?>"
+					data-label-choose="<?php esc_attr_e( 'Choose image', 'blt-events' ); ?>"
+					data-label-change="<?php esc_attr_e( 'Change image', 'blt-events' ); ?>"><?php echo $image_url ? esc_html__( 'Change image', 'blt-events' ) : esc_html__( 'Choose image', 'blt-events' ); ?></button>
+				<button type="button" class="button-link blt-image-picker__remove" data-blt-image-remove <?php echo $image_url ? '' : 'hidden'; ?>><?php esc_html_e( 'Remove', 'blt-events' ); ?></button>
 			</div>
 		</div>
 		<?php
@@ -675,6 +714,24 @@ class BLT_Events_Admin_Settings {
 						function () {
 							self::render_toggle( BLT_Events_Schema::OPTION, __( 'Print schema.org Event JSON-LD on event pages', 'blt-events' ), __( 'Switch off if an SEO plugin already generates Event schema for this post type.', 'blt-events' ), '1' );
 						}
+					);
+					?>
+				</div>
+			</div>
+
+			<div class="blt-card">
+				<div class="blt-card-header">
+					<h2><?php esc_html_e( 'Fallback Image', 'blt-events' ); ?></h2>
+					<p><?php esc_html_e( 'Shown on the grid and list for any event without a featured image, so cards never look empty. Choose it once; change or remove it here at any time.', 'blt-events' ); ?></p>
+				</div>
+				<div class="blt-card-body">
+					<?php
+					self::render_field(
+						__( 'Default Event Image', 'blt-events' ),
+						function () {
+							self::render_image_picker( BLT_Events_Helpers::OPTION_FALLBACK_IMAGE, BLT_Events_Helpers::fallback_image_id() );
+						},
+						__( 'Events with their own featured image keep it. A landscape image around 1200 × 675 px works best.', 'blt-events' )
 					);
 					?>
 				</div>

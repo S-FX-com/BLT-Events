@@ -46,6 +46,55 @@
 			});
 		}
 
+		// --- Media-library image pickers (e.g. the fallback event image) ---
+		$('[data-blt-image-picker]').each(function () {
+			var $picker = $(this);
+			var $id = $picker.find('[data-blt-image-id]');
+			var $preview = $picker.find('[data-blt-image-preview]');
+			var $select = $picker.find('[data-blt-image-select]');
+			var $remove = $picker.find('[data-blt-image-remove]');
+			var frame = null;
+
+			function setImage(id, url) {
+				$id.val(id || '').trigger('change');
+				$preview.toggleClass('has-image', !!url).empty();
+
+				if (url) {
+					$preview.append($('<img>').attr({ src: url, alt: '' }));
+				}
+
+				$remove.prop('hidden', !url);
+				$select.text($select.data(url ? 'labelChange' : 'labelChoose'));
+			}
+
+			$select.on('click', function () {
+				if (typeof wp === 'undefined' || !wp.media) {
+					return;
+				}
+
+				if (!frame) {
+					frame = wp.media({
+						title: $select.data('title'),
+						button: { text: $select.data('button') },
+						multiple: false,
+						library: { type: 'image' }
+					});
+
+					frame.on('select', function () {
+						var att = frame.state().get('selection').first().toJSON();
+						var url = att.sizes && att.sizes.medium ? att.sizes.medium.url : att.url;
+						setImage(att.id, url);
+					});
+				}
+
+				frame.open();
+			});
+
+			$remove.on('click', function () {
+				setImage('', '');
+			});
+		});
+
 		// --- Payment provider selection ---
 		var $providerRadios = $('input[name="blt_events_payment_provider"]');
 		var $cards = $providerRadios.closest('.blt-select-card');

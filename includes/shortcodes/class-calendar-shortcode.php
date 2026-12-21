@@ -480,7 +480,7 @@ class BLT_Events_Calendar_Shortcode {
 							'day'            => BLT_Events_Helpers::format_date( $when['date'], 'j' ),
 							'weekday'        => strtoupper( BLT_Events_Helpers::format_date( $when['date'], 'D' ) ),
 							'venue'          => BLT_Events_Helpers::get_event_location_string( $event_id ),
-							'thumbnail'      => has_post_thumbnail() ? get_the_post_thumbnail( $event_id, 'medium_large' ) : '',
+							'thumbnail'      => BLT_Events_Helpers::event_card_image( $event_id, 'medium_large' ),
 							'is_featured'    => self::is_featured( $event_id ),
 							'pin_icon'       => self::pin_icon(),
 						) );
@@ -681,7 +681,7 @@ class BLT_Events_Calendar_Shortcode {
 					'permalink'      => get_permalink(),
 					'title'          => get_the_title(),
 					'excerpt'        => has_excerpt() ? get_the_excerpt() : '',
-					'thumbnail'      => has_post_thumbnail() ? get_the_post_thumbnail( $event_id, 'medium' ) : '',
+					'thumbnail'      => BLT_Events_Helpers::event_card_image( $event_id, 'medium' ),
 					'when'           => $when,
 					'date_month'     => $when['date'] ? BLT_Events_Helpers::format_date( $when['date'], 'M' ) : '',
 					'date_day'       => $when['date'] ? BLT_Events_Helpers::format_date( $when['date'], 'j' ) : '',
