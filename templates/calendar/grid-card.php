@@ -27,7 +27,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 ?>
-<div class="blt-event-card<?php echo $is_featured ? ' is-featured' : ''; ?>" data-event-id="<?php echo esc_attr( $event_id ); ?>">
+<div class="blt-event-card<?php echo $is_featured ? ' is-featured' : ''; ?><?php echo $thumbnail ? '' : ' blt-event-card--no-image'; ?>" data-event-id="<?php echo esc_attr( $event_id ); ?>">
 	<?php if ( $thumbnail ) : ?>
 		<div class="blt-event-image">
 			<a href="<?php echo esc_url( $permalink ); ?>" tabindex="-1" aria-hidden="true"><?php echo $thumbnail; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core image HTML. ?></a>
