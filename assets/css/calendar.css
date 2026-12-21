@@ -222,6 +222,11 @@
 	transition: box-shadow 0.2s, transform 0.2s;
 }
 
+.blt-events-grid .blt-event-card {
+	/* Containing block for the date badge, which sits over the image. */
+	position: relative;
+}
+
 .blt-events-grid .blt-event-card:hover {
 	transform: translateY(-2px);
 }
@@ -243,12 +248,48 @@
 	flex-direction: column;
 }
 
+/* Date badge: tucked into the image's top-right corner, revealed on hover or
+   keyboard focus with a short fade and slide. Without hover (touch screens) it
+   is always visible, and cards with no image show it in the normal flow. */
 .blt-events-grid .blt-event-date-badge {
 	position: absolute;
-	top: -28px;
-	right: 12px;
+	top: 0.75rem;
+	right: 0.75rem;
+	z-index: 2;
 	background: var(--blt-e-surface);
 	box-shadow: var(--blt-e-shadow);
+	pointer-events: none;
+	opacity: 0;
+	transform: translateY(-0.5rem);
+	transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.blt-events-grid .blt-event-card:hover .blt-event-date-badge,
+.blt-events-grid .blt-event-card:focus-within .blt-event-date-badge {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+@media (hover: none) {
+	.blt-events-grid .blt-event-date-badge {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.blt-events-grid .blt-event-date-badge {
+		transition: none;
+	}
+}
+
+.blt-events-grid .blt-event-card--no-image .blt-event-date-badge {
+	position: static;
+	opacity: 1;
+	transform: none;
+	margin-bottom: 0.75rem;
+	box-shadow: none;
+	background: var(--blt-e-primary-tint);
 }
 
 .blt-events-grid .blt-event-details {
