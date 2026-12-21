@@ -19,6 +19,65 @@ class BLT_Events_Helpers {
 	 */
 	const MANAGE_CAP = 'manage_blt_events';
 
+	/**
+	 * Option holding the attachment ID of the fallback image shown on event
+	 * cards that have no featured image.
+	 */
+	const OPTION_FALLBACK_IMAGE = 'blt_events_fallback_image_id';
+
+	/* ------------------------------------------------------------------
+	 * Event images
+	 * ---------------------------------------------------------------- */
+
+	/**
+	 * The fallback image's attachment ID, or 0 when none is set or the
+	 * attachment has since been deleted or is no longer an image.
+	 *
+	 * @return int
+	 */
+	public static function fallback_image_id() {
+		$id = absint( get_option( self::OPTION_FALLBACK_IMAGE, 0 ) );
+
+		if ( $id && ! wp_attachment_is_image( $id ) ) {
+			return 0;
+		}
+
+		return $id;
+	}
+
+	/**
+	 * <img> HTML for an event's card image: its featured image, else the
+	 * site-wide fallback image from Settings, else ''.
+	 *
+	 * The fallback is resolved at render time, so setting or changing it in
+	 * Settings applies to every event without a featured image straight away
+	 * and nothing is written to the events themselves.
+	 *
+	 * @param int          $event_id The event post ID.
+	 * @param string|int[] $size     Image size.
+	 * @return string
+	 */
+	public static function event_card_image( $event_id, $size = 'medium' ) {
+		if ( has_post_thumbnail( $event_id ) ) {
+			return (string) get_the_post_thumbnail( $event_id, $size );
+		}
+
+		$fallback_id = self::fallback_image_id();
+		if ( ! $fallback_id ) {
+			return '';
+		}
+
+		return (string) wp_get_attachment_image(
+			$fallback_id,
+			$size,
+			false,
+			array(
+				'class' => 'blt-event-fallback-img',
+				'alt'   => '',
+			)
+		);
+	}
+
 	/* ------------------------------------------------------------------
 	 * Currency
 	 * ---------------------------------------------------------------- */
