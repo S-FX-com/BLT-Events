@@ -8,6 +8,10 @@ All notable changes to BLT Events. Versions follow [Semantic Versioning](https:/
 
 - **Fallback image** (Settings > General): choose one image from the media library and it is used on the grid and list for every event without a featured image, so cards no longer look empty. It applies straight away to all existing and future events, never overrides an event's own featured image, and can be changed or removed at any time.
 
+### Fixed
+
+- **Grid card date badge** was clipped by the card and unreadable. It now sits in the top-right corner of the card image with proper spacing, and fades in smoothly on hover or keyboard focus (always visible on touch screens, and for cards without an image).
+
 ## 2.5.0
 
 ### Added
